@@ -1,8 +1,7 @@
 import React from 'react'
-import { Separator } from '../ui/separator'
 import { Link } from 'gatsby'
 import { StaticImage } from 'gatsby-plugin-image'
-
+import { clientEnv } from '../../config/env'
 
 
 const NAV = [
@@ -74,56 +73,57 @@ const SOCIAL = [
 
 export default function Footer() {
   return (
-    <div
-      className="relative bg-black text-white"
-      style={{ clipPath: 'polygon(0% 0, 100% 0%, 100% 100%, 0 100%)' }}
-    >
-      <div className="relative h-[calc(100vh+500px)] -top-[100vh]">
-        <div className="sticky top-[calc(100vh-500px)]">
-          <div className="container mx-auto px-6 md:px-16 pt-16 pb-10 space-y-12">
+    <div className="relative bg-[#141F33] text-white">
+      <div className="relative">
+        <div className="sticky">
+          <div className="container mx-auto px-6 md:px-16 pt-20 pb-10">
+            <div className="mb-16 max-w-2xl">
+              <p className="font-mono text-[11px] tracking-[0.25em] text-[#B8935A] uppercase mb-5">
+                Junte-se a nós
+              </p>
+              <h2 className="font-serif text-[clamp(1.75rem,4vw,3rem)] font-medium leading-[1.15] text-white">
+                Formar quem vai construir o Angola de amanhã.
+              </h2>
+              <div className="mt-6 h-px w-20 bg-linear-to-r from-[#B8935A] to-transparent" />
+            </div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-14 border-b border-white/10">
+              <Link to="/" className="shrink-0">
+                <StaticImage
+                  src="../../images/logo.png"
+                  alt={`${process.env.GATSBY_UNIVERCITY_NAME} logotipo`}
+                  width={110}
+                  height={110}
+                />
+              </Link>
 
-            {/* Top — logo + stats */}
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-10">
-              <div className="shrink-0 mt-4">
-                <Link to="/">
-                  <StaticImage
-                    src="../../images/logo.png"
-                    alt={`${process.env.GATSBY_UNIVERCITY_NAME} logotipo`}
-                    width={120}
-                    height={120}
-                  />
-                </Link>
-                {/* <p className="text-xs text-white/35 mt-4 max-w-[200px] leading-relaxed">
-                  Formando líderes para o desenvolvimento de Angola desde 1997.
-                </p> */}
-              </div>
-
-              {/* Stats */}
-              <div className="flex gap-10 flex-wrap">
+              <div className="flex gap-12 flex-wrap">
                 {STATS.map(s => (
-                  <div key={s.label} className="text-center">
-                    <p className="text-3xl font-light text-white">{s.value}</p>
-                    <p className="text-[10px] tracking-[0.15em] uppercase text-white/35 mt-1">
+                  <div key={s.label}>
+                    <p className="font-serif text-3xl font-medium text-white">{s.value}</p>
+                    <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-white/40 mt-1.5">
                       {s.label}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Links + contacto */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
-              {NAV.map(col => (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-10 py-14 border-b border-white/10">
+              {NAV.map((col, i) => (
                 <div key={col.heading}>
-                  <p className="text-[10px] tracking-[0.18em] uppercase text-white/35 mb-4">
-                    {col.heading}
-                  </p>
+                  <div className="flex items-baseline gap-2 mb-4">
+                    <span className="font-mono text-[10px] text-[#B8935A] tabular-nums">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/40">
+                      {col.heading}
+                    </p>
+                  </div>
                   <ul className="space-y-2.5">
                     {col.links.map(l => (
                       <li key={l.to}>
                         <Link
                           to={l.to}
-                          className="text-[13px] text-white/60 hover:text-white
+                          className="text-[13px] text-white/65 hover:text-white
                                      transition-colors duration-200"
                         >
                           {l.label}
@@ -133,38 +133,37 @@ export default function Footer() {
                   </ul>
                 </div>
               ))}
-
-              {/* Contacto */}
               <div>
-                <p className="text-[10px] tracking-[0.18em] uppercase text-white/35 mb-4">
-                  Contacto
-                </p>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="font-mono text-[10px] text-[#B8935A] tabular-nums">
+                    {String(NAV.length + 1).padStart(2, '0')}
+                  </span>
+                  <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/40">
+                    Contacto
+                  </p>
+                </div>
                 <ul className="space-y-2.5">
-                  <li className="text-[13px] text-white/60">Luanda, Angola</li>
-                  <li className="text-[13px] text-white/60">Rua da Missão, 123</li>
+                  <li className="text-[13px] text-white/65">Luanda, Angola</li>
+                  <li className="text-[13px] text-white/65">Rua da Missão, 123</li>
                   <li>
                     <a href="mailto:geral@universidade.ao"
-                      className="text-[13px] text-white/60 hover:text-white transition-colors">
+                      className="text-[13px] text-white/65 hover:text-white transition-colors">
                       geral@universidade.ao
                     </a>
                   </li>
                   <li>
                     <a href="tel:+244222000000"
-                      className="text-[13px] text-white/60 hover:text-white transition-colors">
+                      className="text-[13px] text-white/65 hover:text-white transition-colors">
                       +244 222 000 000
                     </a>
                   </li>
                 </ul>
               </div>
             </div>
-
-            <Separator className="bg-white/10" />
-
-            {/* Bottom bar */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center
-                            justify-between gap-4">
+                            justify-between gap-4 pt-8">
               <span className="text-xs text-white/30">
-                © {new Date().getFullYear()} {process.env.GATSBY_UNIVERCITY_NAME}.
+                © {new Date().getFullYear()} {clientEnv.GATSBY_UNIVERCITY_NAME}.
                 Todos os direitos reservados.
               </span>
               <span className="text-xs text-white/30">
@@ -174,7 +173,7 @@ export default function Footer() {
               <div className="flex gap-4">
                 {SOCIAL.map(s => (
                   <a key={s.label} href={s.href} aria-label={s.label}
-                    className="text-white/35 hover:text-white/80 transition-colors">
+                    className="text-white/35 hover:text-[#B8935A] transition-colors">
                     {s.icon}
                   </a>
                 ))}

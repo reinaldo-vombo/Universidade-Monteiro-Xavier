@@ -6,8 +6,9 @@ import { toast } from "sonner"
 import { Form, FormControl, FormDescription, FormField, FormMessage, FormLabel, FormItem } from "../components/ui/form"
 import { Input } from "../components/ui/input"
 import { contactZodSchema } from '../lib/validation/contact'
-import SubmitButton from '../components/layout/submit-button'
+import SubmitButton from '../components/shared/submit-button'
 import { Textarea } from '../components/ui/textarea'
+import { FLASH_MESSAGE } from '../constants/flash-menssage'
 type SubmitState = 'idle' | 'loading' | 'success' | 'error'
 const ContactForm = () => {
    const [submitState, setSubmitState] = useState<SubmitState>('idle');
@@ -29,13 +30,12 @@ const ContactForm = () => {
       try {
          if (values) {
             setSubmitState('success')
-            toast.success("Formulário enviado com sucesso!");
+            toast.success(FLASH_MESSAGE.CREATED_SUCCESSFULLY);
             setTimeout(() => setSubmitState('idle'), 1000)
          }
       } catch (error) {
          console.error("Form submission error", error);
          setTimeout(() => setSubmitState('idle'), 3000)
-         // toast.error("Ocorreu um erro ao submeter o formulario por favor tente de novo");
       }
    }
    return (
@@ -44,7 +44,6 @@ const ContactForm = () => {
             onSubmit={handleSubmit(onSubmit)}
             className="space-y-4 max-w-3xl mx-auto py-10"
          >
-            {/* BI NUMBER */}
             <FormField
                control={control}
                name='name'
@@ -108,4 +107,4 @@ const ContactForm = () => {
    )
 }
 
-export default ContactForm
+export default ContactForm;

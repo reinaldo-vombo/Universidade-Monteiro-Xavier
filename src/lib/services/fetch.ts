@@ -1,9 +1,37 @@
-const API = process.env.GATSBY_APP_API_BASE_URL;
+import { clientEnv } from '../../config/env';
+import { ApiError } from '../../error/api-error';
 
-export async function fetchJSON(path: string) {
-  const res = await fetch(`${API}${path}`);
-  if (!res.ok) throw new Error(`Fetch failed: ${path}`);
-  const resut = await res.json();
+const API_BASE_URL = clientEnv.GATSBY_API_BASE_URL;
 
-  return resut.data;
+export async function fetchJSON(
+  path: string,
+  method: string = 'GET',
+  body: any = null,
+  fallback = [],
+) {
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 10000);
+  try {
+    const res = await fetch(`${API_BASE_URL}${path}`, {
+      method,
+      body,
+    });
+
+    if (!res.ok) {
+      throw new Error(`Request failed: ${res.status} ${res.statusText}`);
+    }
+
+    const result = await res.json();
+
+    return result.data ?? fallback;
+  } catch (error: any) {
+    if (error instanceof ApiError) {
+      console.log(error.statusCode);
+    }
+
+    return fallback;
+  }
 }

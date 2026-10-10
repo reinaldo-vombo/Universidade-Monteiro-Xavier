@@ -9,6 +9,7 @@ import AcademicFaculty from "../components/sections/academic-faculty"
 import Departments from "../components/sections/departments"
 import LifeInCampus from "../components/sections/life-in-campus"
 import Events from "../components/sections/events"
+import Memberes from "../components/sections/memberes"
 
 const IndexPage: React.FC<PageProps> = () => {
   const results = useQueries({
@@ -40,6 +41,7 @@ const IndexPage: React.FC<PageProps> = () => {
     <>
       <HeroSection />
       <AboutSection />
+      <Memberes />
       <AcademicFaculty data={facultyQuery.data} />
       <Departments data={departmentsQuery.data} />
       <LifeInCampus />

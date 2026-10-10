@@ -97,7 +97,7 @@ export type TExamePayment = {
   totalAmount: number;
   extraAmount: number;
   currency: string;
-  status: TStatus;
+  status: TPaymentStatus;
   method: TPaymentMethod;
   transactionRef: string | null;
   payerName: string | null;
@@ -124,13 +124,14 @@ export type TAdmitionExame = {
   middleName: string;
   lastName: string;
   exameId: string;
+  biNumber: string;
   status: TRegistrationStatus;
-  paymentRecipt: string;
+  gradeDeclarationUrl: string;
   exameDate: Date;
-  document: string;
   building: string | null;
   room: string | null;
   phoneNumber: string;
+  attemptNumber: number;
   academicFalcultyId: string;
   email: string;
   paymentAmoute: number;

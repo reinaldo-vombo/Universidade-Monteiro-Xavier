@@ -6,6 +6,8 @@ import { TRegistrationStatus } from '../types/enum'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/services/api'
 import { SEO } from '../components/seo'
+import { formatCurrency, formatDateTime } from '../lib/helpers/date'
+import { revalidateTime } from '../config/query'
 
 interface Props {
    pageContext: { registo: TAdmitionExame }
@@ -36,19 +38,7 @@ const PAYMENT_METHOD_LABEL: Record<string, string> = {
    MULTICAIXA: 'Multicaixa',
 }
 
-function formatDate(date: Date | string, withTime = false) {
-   return new Date(date).toLocaleDateString('pt-PT', {
-      day: '2-digit', month: 'long', year: 'numeric',
-      ...(withTime && { hour: '2-digit', minute: '2-digit' }),
-   })
-}
 
-function formatCurrency(amount: number, currency = 'AOA') {
-   return new Intl.NumberFormat('pt-PT', {
-      style: 'currency', currency,
-      minimumFractionDigits: 0,
-   }).format(amount)
-}
 
 // ── Page ───────────────────────────────────────────────────────────
 export default function RegistoDetalhePage({ pageContext }: Props) {
@@ -56,14 +46,14 @@ export default function RegistoDetalhePage({ pageContext }: Props) {
       queryKey: ['registo', pageContext.registo.exameId],
       queryFn: () => api.exames.byExameId(pageContext.registo.exameId),
       initialData: pageContext.registo,
-      staleTime: 1000 * 60 * 2, // 2 min — estado de pagamento muda mais
+      staleTime: revalidateTime.thirtyMinutes, // 2 min — estado de pagamento muda mais
    })
 
 
    const statusStyle = STATUS_STYLE[registo.status]
    const pagamentos = registo.ExamePayment ?? []
    const totalPago = pagamentos
-      .filter(p => p.status === 'APROVE')
+      .filter(p => p.status === 'PAID')
       .reduce((s, p) => s + p.totalAmount, 0)
 
    const currency = pagamentos[0]?.currency ?? 'AOA'
@@ -113,7 +103,7 @@ export default function RegistoDetalhePage({ pageContext }: Props) {
             <SectionCard title="Detalhes do Exame">
                <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
                   <Field label="Fase" value={registo.fase?.name ?? '—'} />
-                  <Field label="Data do Exame" value={formatDate(registo.exameDate)} />
+                  <Field label="Data do Exame" value={formatDateTime(registo.exameDate)} />
                   <Field label="Seu ID" value={registo.exameId} mono />
                   {registo.building && <Field label="Edifício" value={registo.building} />}
                   {registo.room && <Field label="Sala" value={registo.room} />}
@@ -124,7 +114,7 @@ export default function RegistoDetalhePage({ pageContext }: Props) {
             {/* Dados pessoais */}
             <SectionCard title="Dados Pessoais">
                <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                  <Field label="Nº de Documento" value={registo.document} mono />
+                  <Field label="Nº de Bilhete" value={registo.biNumber} mono />
                   <Field label="Telefone" value={registo.phoneNumber} />
                   <Field label="Email" value={registo.email} />
                </div>
@@ -189,18 +179,7 @@ export default function RegistoDetalhePage({ pageContext }: Props) {
             </SectionCard>
 
             {/* Comprovativo — link se existir */}
-            {registo.paymentRecipt && (
-               <a
-                  href={registo.paymentRecipt}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between w-full bg-[#0D0D0D] text-white
-                       rounded-2xl px-8 py-5 hover:bg-[#0D0D0D]/80 transition-colors group"
-               >
-                  <span className="text-sm tracking-wide">Ver comprovativo de pagamento</span>
-                  <span className="text-white/40 group-hover:text-white transition-colors">↗</span>
-               </a>
-            )}
+
          </div>
       </main>
    )
@@ -229,7 +208,7 @@ function Field({ label, value, mono = false }: { label: string; value: string; m
 }
 
 function PagamentoRow({ pagamento, exameId, falcultyId }: { pagamento: TExamePayment, falcultyId: string, exameId: string, }) {
-   const isPaid = pagamento.status === 'APROVE'
+   const isPaid = pagamento.status === 'PAID'
    const paymentUrl = `/exames-de-acesso/pagamento?academicFalcultyId=${falcultyId}&exameId=${exameId}&candidateId=${pagamento.canditateId}&paymentId=${pagamento.id}&totalAmout=${pagamento.totalAmount}`
 
    return (

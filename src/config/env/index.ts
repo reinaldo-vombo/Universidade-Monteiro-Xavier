@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
 const schema = z.object({
+  NODE_ENV: z
+    .enum(['development', 'test', 'production'])
+    .default('development'),
   GATSBY_BASE_URL: z.string(),
   GATSBY_API_BASE_URL: z.string(),
   GATSBY_UNIVERCITY_NAME: z.string(),
@@ -8,6 +11,7 @@ const schema = z.object({
 });
 
 const parsed = schema.safeParse({
+  NODE_ENV: process.env.GATSBY_APP_NODE_ENV,
   GATSBY_BASE_URL: process.env.GATSBY_APP_BASE_URL,
   GATSBY_API_BASE_URL: process.env.GATSBY_APP_API_BASE_URL,
   GATSBY_UNIVERCITY_NAME: process.env.GATSBY_APP_UNIVERCITY_NAME,

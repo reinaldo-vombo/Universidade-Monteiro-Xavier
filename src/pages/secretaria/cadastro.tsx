@@ -35,6 +35,7 @@ const Cadastro = () => {
    // Desestruturar resultados
    const [sigleCandidateQuery, departmentsQuery] = results;
 
+   if (sigleCandidateQuery.data?.status === 'CONFIRMED') return
 
    const isLoading = results.some(q => q.isLoading);
    const isError = results.some(q => q.isError);
@@ -57,6 +58,6 @@ const Cadastro = () => {
 }
 
 export default Cadastro;
-export const Head = () => <SEO title='Cadastramento' />
+export const Head = () => <SEO title='Incrições' />
 
 

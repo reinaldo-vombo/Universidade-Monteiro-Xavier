@@ -1,7 +1,7 @@
 import React, { useRef } from 'react'
 import { TDepartemantProps } from '../../types'
 import { useScroll } from 'framer-motion';
-import { ScrollCard } from '../layout/scroll-card';
+import { ScrollCard } from '../cards/scroll-card';
 
 const CARD_COLORS = [
    '#D5FF37', // lima

@@ -1,3 +1,4 @@
+import { BadRequestError } from '../../error/costume-errors';
 import {
   OfferedCourse,
   TAcademicFaculty,
@@ -7,8 +8,6 @@ import {
   TBulkAcademicFaculty,
   TCourse,
   TDepartemant,
-  TDepartemantProps,
-  TSigleFaculty,
   TSiglePayment,
 } from '../../types';
 import { fetchJSON } from './fetch';
@@ -19,12 +18,8 @@ const BASE_URL = process.env.GATSBY_APP_API_BASE_URL;
 export const api = {
   departamentos: {
     list: async (): Promise<TDepartemant[]> => {
-      const res = await fetch(`${BASE_URL}/academic-department`);
-      if (!res.ok) {
-        throw new Error('Erro na API');
-      }
-      const result = await res.json();
-      return result.data;
+      const result = await fetchJSON('/academic-department');
+      return result;
     },
 
     byId: async (id: string): Promise<TDepartemant> => {
@@ -102,7 +97,7 @@ export const api = {
       const query = qs.toString() ? `?${qs}` : '';
       qs.set('page', String(params?.page ?? 1));
       qs.set('limit', String(params?.limit ?? 25));
-      const res = await fetch(`${BASE_URL}/admission-exame/cadidates${query}`);
+      const res = await fetch(`${BASE_URL}/admission-exame/candidates${query}`);
 
       if (!res.ok) {
         throw new Error('Erro na API');
@@ -114,7 +109,7 @@ export const api = {
     },
     byExameId: async (exameId: string): Promise<TAdmitionExame> => {
       const res = await fetch(
-        `${BASE_URL}/admission-exame/cadidate/${exameId}`,
+        `${BASE_URL}/admission-exame/candidates/${exameId}`,
       );
 
       if (!res.ok) {
@@ -158,11 +153,17 @@ export const api = {
       const res = await fetch(`${BASE_URL}/offered-course`);
 
       if (!res.ok) {
-        throw new Error('Erro na API');
+        throw new BadRequestError('Ocorreu um ao buscar os dados da API');
       }
       const result = await res.json();
 
       return result.data;
+    },
+  },
+  student: {
+    register: async (data: any) => {
+      const res = await fetchJSON('/student', 'POST', data);
+      return res;
     },
   },
 };

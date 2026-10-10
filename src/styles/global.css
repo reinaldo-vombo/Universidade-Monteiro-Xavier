@@ -162,7 +162,7 @@ body {
   inset: -15%; /* 15% extra de cada lado = 30% total de margem */
   will-change: transform; /* otimização GPU */
 }
-main section {
+main .section {
   height: 100vh;
   position: relative;
   overflow: hidden; /* ← OBRIGATÓRIO para o parallax não vazar */

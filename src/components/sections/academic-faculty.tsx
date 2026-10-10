@@ -2,7 +2,6 @@ import React from 'react'
 import { TAcademicFaculty } from '../../types'
 import ImageMaskReveal from '../scroll-reveal'
 import { FACULTY } from '../../constants/data/unidades'
-import { data } from 'autoprefixer'
 
 type TProps = {
    data: TAcademicFaculty[] | undefined

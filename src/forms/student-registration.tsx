@@ -8,10 +8,11 @@ import { Input } from "../components/ui/input"
 import { createStudentZodSchema } from '../lib/validation/student'
 import { SubmitState } from '../types/enum'
 import { TAdmitionExame } from '../types'
-import SubmitButton from '../components/layout/submit-button'
-import { FileDropzone } from '../components/file-dropzone'
+import SubmitButton from '../components/shared/submit-button'
 import Selector from '../components/shared/selector'
-import { registerStudent } from '../lib/services/query'
+import { FLASH_MESSAGE } from '../constants/flash-menssage'
+import { api } from '../lib/services/api'
+import { FileDropzone } from '../components/shared/file-dropzone'
 type TProps = {
    data: TAdmitionExame;
    departmentId: string
@@ -66,14 +67,14 @@ const StudentRegistration = ({ data, departmentId }: TProps) => {
          for (let pair of formData.entries()) {
             // console.log(pair[0], pair[1]);
          }
-         const result = await registerStudent(formData)
+         const result = await api.student.register(formData)
          if (!result.success) {
             toast.error('Ocorreu um ao submeter o formulario')
             return;
          }
 
          setSubmitState('success')
-         toast.success("Formulário enviado com sucesso!");
+         toast.success(FLASH_MESSAGE.CREATED_SUCCESSFULLY);
          setTimeout(() => setSubmitState('idle'), 1000)
          localStorage.setItem('step-1', 'true')
 

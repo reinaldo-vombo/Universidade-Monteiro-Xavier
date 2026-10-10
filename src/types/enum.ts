@@ -8,7 +8,8 @@ export type TDaysOfWeek =
   | 'SABADO'
   | 'DOMINGO';
 export type TSemesterRegistrationStatus = 'UPCOMING' | 'ONGOING' | 'ENDED';
-export type TPaymentStatus = 'PAID' | 'PENDING' | 'OVERDUE';
+// export type TPaymentStatus = 'PAID' | 'PENDING' | 'OVERDUE';
+export type TPaymentStatus = 'PENDING' | 'NOT_PAID' | 'PAID';
 export type TStatus = 'APROVE' | 'PENDING' | 'DENIDE';
 export type TPaymentMethod = 'INVOICE' | 'EXPRESS';
 export type TRegistrationStatus = 'CONFIRMED' | 'WAITING_LIST' | 'CANCELLED';

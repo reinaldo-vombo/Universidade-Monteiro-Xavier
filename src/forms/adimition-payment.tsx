@@ -5,11 +5,12 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { toast } from "sonner"
 import { Form, FormControl, FormDescription, FormField, FormMessage, FormLabel, FormItem } from "../components/ui/form"
-import { FileDropzone } from '../components/file-dropzone'
 import { clientEnv } from '../config/env'
 import { navigate } from 'gatsby'
 import { admitionExamePaymentZodSchema } from '../lib/validation/payment'
-import SubmitButton from '../components/layout/submit-button'
+import SubmitButton from '../components/shared/submit-button'
+import { FLASH_MESSAGE } from '../constants/flash-menssage'
+import { FileDropzone } from '../components/shared/file-dropzone'
 
 type TProps = {
    candidateId: string
@@ -35,14 +36,10 @@ export default function AdmitionExamePaymentForm({ candidateId, paymentId }: TPr
       setSubmitState('loading')
       try {
          const formData = new FormData();
-         formData.append("candidateId", values.candidateId);
-         formData.append("paymentId", values.paymentId);
 
          if (values.invoice) {
             values.invoice.forEach((file, index) => {
                formData.append("invoice", file);
-               // ou:
-               // formData.append(`files[${index}]`, file);
             });
          }
 
@@ -60,12 +57,11 @@ export default function AdmitionExamePaymentForm({ candidateId, paymentId }: TPr
          if (!result.ok || !res.success) {
             setSubmitState('error')
             toast.error(res.message)
-            // volta ao idle após 3s
             setTimeout(() => setSubmitState('idle'), 3000)
             return
          }
          setSubmitState('success')
-         toast.success('Pagamento concluído com sucesso')
+         toast.success(FLASH_MESSAGE.CREATED_SUCCESSFULLY)
          setTimeout(() => navigate('/exames-de-acesso/listas'), 2000)
       } catch (error) {
          console.error(error)

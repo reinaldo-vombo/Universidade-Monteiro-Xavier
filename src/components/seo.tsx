@@ -9,13 +9,13 @@ type SEOProps = {
 
 }
 
-export const SEO = ({ title, description, keyWords, pathname, article }: SEOProps) => {
+export const SEO = ({ title, description, keyWords, pathname, article = false }: SEOProps) => {
    const { site } = useStaticQuery(graphql`
     query {
       site {
         siteMetadata {
           title
-          keyWords 
+          keywords 
           description
           social {
             twitter
@@ -36,6 +36,7 @@ export const SEO = ({ title, description, keyWords, pathname, article }: SEOProp
       description: description || meta.description,
       image: `${process.env.GATSBY_APP_BASE_URL}/${meta.siteImage}`,
       url: `${meta.siteUrl}${pathname || ``}`,
+      keyWords: keyWords?.length ? keyWords : meta.keywords,
       twitterUsername: meta.social.twitter,
    }
    const structuredData = {
@@ -59,26 +60,29 @@ export const SEO = ({ title, description, keyWords, pathname, article }: SEOProp
 
    const articleData = article
       ? {
-         "@context": "https://schema.org",
-         "@type": "Article",
+         '@context': 'https://schema.org',
+         '@type': 'Article',
          headline: seo.title,
          description: seo.description,
          image: seo.image,
          author: {
-            "@type": "Person",
-            name: meta.author.name,
+            '@type': 'Person',
+            name: meta.author?.name,
          },
          publisher: {
-            "@type": "Organization",
+            '@type': 'Organization',
             name: meta.title,
             logo: {
-               "@type": "ImageObject",
-               url: meta.siteImage,
+               '@type': 'ImageObject',
+               url: seo.image,
             },
          },
-         mainEntityOfPage: seo.url,
+         mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': seo.url,
+         },
       }
-      : null
+      : null;
 
    return (
       <>
@@ -87,7 +91,7 @@ export const SEO = ({ title, description, keyWords, pathname, article }: SEOProp
          <meta name="og:description" content={seo.description} />
          <meta name="url" content={seo.url} />
          <meta name="identifier-UR" content={seo.url} />
-         <meta name="keywords" content={meta.keywords?.join(", ")} />
+         <meta name="keywords" content={seo.keyWords?.join(", ")} />
          <meta name="author" content={meta.author.name} />
          <meta name="og:title" content={seo.title} />
          <meta property="og:image" content={seo.image} />

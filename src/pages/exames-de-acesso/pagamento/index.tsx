@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useUrlParams } from '../../../lib/hooks/use-url-params';
-import { useQueries, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../lib/services/api';
 import PaymentSelect from '../../../components/layout/payment-select';
 import { SEO } from '../../../components/seo';
@@ -8,6 +8,8 @@ import Banner from '../../../components/layout/banner';
 import { useMediaQuery } from '../../../lib/hooks/use-media-query';
 import PaymentLayout from '../../../components/mobile/payment/payment-layout';
 import { navigate } from 'gatsby';
+
+const now = new Date()
 
 const PaymentPage = () => {
    const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -26,7 +28,7 @@ const PaymentPage = () => {
       totalAmout: ''
    })
    const { candidateId, exameId, paymentId, totalAmout } = values;
-
+   const amount = Number(totalAmout)
    if (!candidateId || !exameId || !paymentId || !totalAmout) {
       navigate('/exames-de-acesso/listas')
    }
@@ -41,7 +43,7 @@ const PaymentPage = () => {
 
    return (
       <div className='min-h-dvh'>
-         <Banner title='Pagamento para Exames de Acesso - 2025' description=' Faça o pagamento para poder realizar o exame.' />
+         <Banner title={`Exames de Acesso - ${now.getFullYear()}`} description='Efetue o pagamento para realizar o exame de acesso.' />
 
          {isDesktop ? (
             <div className="p-6 md:p-20">
@@ -50,7 +52,7 @@ const PaymentPage = () => {
                </p>
                <PaymentSelect
                   paymentId={values.paymentId}
-                  amount={totalAmout}
+                  amount={amount}
                   candidateId={candidateId}
                   accounts={accounts}
                   exameId={exameId} />
@@ -70,4 +72,6 @@ const PaymentPage = () => {
 };
 
 export default PaymentPage
-export const Head = () => <SEO title='Pagamento Para Exame de Acesso' />
+export const Head = () => <SEO title={`Exames de Acesso - ${now.getFullYear()}`}
+   description="Consulte as informações dos exames de acesso de 2025, efetue o pagamento e acompanhe o processo de admissão."
+   pathname="/exames-acesso/pagamento" />

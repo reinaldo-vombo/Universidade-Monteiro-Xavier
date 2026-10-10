@@ -2,7 +2,7 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
-import { Button } from './ui/button'
+import { Button } from '../ui/button'
 
 // ── Types ──────────────────────────────────────────────────────────
 type AcceptType = 'images' | 'documents' | 'all'

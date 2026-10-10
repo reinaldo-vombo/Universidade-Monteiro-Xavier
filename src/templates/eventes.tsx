@@ -1,8 +1,7 @@
 import React from 'react'
-import EventsFilters from '../components/layout/events-filters'
-import { EVENTS } from '../constants/events'
-import { formatDate } from '../lib/helpers/date'
-import EventsCards from '../components/layout/events'
+import EventsFilters from '../components/filters/events-filters'
+import { EVENTS } from '../constants/data/events'
+import EventsCards from '../components/cards/events-cards'
 import { useQueryParams } from '../lib/hooks/use-query-params'
 import { SEO } from '../components/seo'
 

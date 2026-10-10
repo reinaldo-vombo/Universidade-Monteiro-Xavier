@@ -1,9 +1,16 @@
 {
   "name": "universidade monteiro xavier",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "universidade-manuel-xavier",
-  "author": "reinaldo-vombo",
+  "description": "Uma plataforma web criada para proporcionar uma experiência digital eficiente a estudantes, candidatos e visitantes",
+  "scripts": {
+    "dev": "gatsby develop",
+    "start": "gatsby develop",
+    "build": "gatsby build",
+    "serve": "gatsby serve",
+    "clean": "gatsby clean",
+    "typecheck": "tsc --noEmit"
+  },
   "keywords": [
     "gatsby",
     "universidade",
@@ -14,19 +21,14 @@
     "departamento",
     "educação"
   ],
-  "scripts": {
-    "dev": "gatsby develop",
-    "start": "gatsby develop",
-    "build": "gatsby build",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "typecheck": "tsc --noEmit"
-  },
+  "author": "Reinaldo Vombo",
+  "license": "ISC",
   "dependencies": {
     "@base-ui/react": "^1.4.0",
     "@fontsource-variable/geist": "^5.2.8",
     "@hookform/resolvers": "^5.2.2",
     "@loadable/component": "^5.16.7",
+    "@react-pdf/renderer": "^4.5.1",
     "@tailwindcss/postcss": "^4.2.2",
     "@tanstack/react-query": "^5.96.1",
     "autoprefixer": "^10.4.27",
@@ -46,6 +48,7 @@
     "lucide-react": "^1.7.0",
     "nuqs": "^2.8.9",
     "postcss": "^8.5.8",
+    "qrcode": "^1.5.4",
     "radix-ui": "^1.4.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -61,6 +64,7 @@
   "devDependencies": {
     "@types/loadable__component": "^5.13.10",
     "@types/node": "^20.11.19",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
     "typescript": "^5.3.3"

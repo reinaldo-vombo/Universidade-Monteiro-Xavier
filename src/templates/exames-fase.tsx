@@ -1,10 +1,11 @@
+import { Link } from 'gatsby'
 import React, { useState } from 'react'
+import { SEO } from '../components/seo'
+import { api } from '../lib/services/api'
 import { useQuery } from '@tanstack/react-query'
 import { TAdmitionExameFase } from '../types'
-import { api } from '../lib/services/api'
-import { formatDateShort, isActive, isPast } from '../lib/helpers/exame-fase'
-import { SEO } from '../components/seo'
-import { Link } from 'gatsby'
+import { isActive, isPast } from '../lib/helpers/exame-fase'
+import { formatDateShort, } from '../lib/helpers/date'
 
 type View = 'timeline' | 'tabela'
 interface Props {
@@ -81,7 +82,6 @@ export default function ExamesPage({ pageContext }: Props) {
    )
 }
 
-/* ─── Timeline ─────────────────────────────────────────── */
 function TimelineView({ fases }: { fases: TAdmitionExameFase[] }) {
    return (
       <div className="relative">
@@ -176,7 +176,6 @@ function TimelineView({ fases }: { fases: TAdmitionExameFase[] }) {
    )
 }
 
-/* ─── Tabela ─────────────────────────────────────────── */
 function TabelaView({ fases }: { fases: TAdmitionExameFase[] }) {
    return (
       <div className="bg-white border border-[#0D0D0D]/8 rounded-2xl overflow-hidden">
@@ -235,4 +234,4 @@ function TabelaView({ fases }: { fases: TAdmitionExameFase[] }) {
    )
 }
 
-export const Head = () => <SEO title='Exames de Admissão' />
+export const Head = () => <SEO title='Exames de Admissão - Fases' />

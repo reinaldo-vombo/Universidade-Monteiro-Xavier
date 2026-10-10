@@ -3,12 +3,31 @@ const { EVENTS } = require('./src/constants/events.ts');
 const API = process.env.GATSBY_APP_API_BASE_URL;
 // console.log(process.env.GATSBY_APP_API_BASE_URL);
 
-async function fetchJSON(path) {
-  const res = await fetch(`${API}${path}`);
-  if (!res.ok) throw new Error(`Fetch failed: ${path}`);
-  const resut = await res.json();
+async function fetchJSON(path, fallback = []) {
+  const controller = new AbortController();
 
-  return resut.data;
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 10000);
+  try {
+    const res = await fetch(`${API}${path}`);
+
+    if (!res.ok) {
+      throw new Error(`Request failed: ${res.status} ${res.statusText}`);
+    }
+
+    const result = await res.json();
+
+    return result.data ?? fallback;
+  } catch (error) {
+    console.error(`
+      ❌ Erro ao buscar dados:
+      Endpoint: ${path}
+      Mensagem: ${error.message}
+    `);
+
+    return fallback;
+  }
 }
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions;
@@ -84,11 +103,6 @@ exports.createPages = async ({ actions }) => {
     path: '/propinas',
     component: require.resolve('./src/templates/tutium.tsx'),
     context: { sections },
-  });
-  createPage({
-    path: 'exames-de-acesso',
-    component: require.resolve('./src/templates/exames-info.tsx'),
-    context: {},
   });
   createPage({
     path: 'exames-de-acesso/set-up',

@@ -15,7 +15,7 @@ const config: GatsbyConfig = {
     social: {
       twitter: '@universidademx',
     },
-    keyWords: [
+    keywords: [
       'Universidade Monteiro Xavier',
       'universidade em Angola',
       'ensino superior Angola',

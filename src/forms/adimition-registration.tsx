@@ -8,9 +8,10 @@ import { Form, FormControl, FormDescription, FormField, FormMessage, FormLabel, 
 import { Button } from "../components/ui/button"
 import { Input } from "../components/ui/input"
 import { createadmitionExameZodSchema } from '../lib/validation/registation'
-import { FileDropzone } from '../components/file-dropzone'
 import { clientEnv } from '../config/env'
 import { navigate } from 'gatsby'
+import { FLASH_MESSAGE } from '../constants/flash-menssage'
+import { FileDropzone } from '../components/shared/file-dropzone'
 
 type TProps = {
    academicFalcultyId: string
@@ -41,8 +42,6 @@ export default function AdmitionExameForm({ academicFalcultyId }: TProps) {
          if (values.gradeDeclarationFile) {
             values.gradeDeclarationFile.forEach((file, index) => {
                formData.append("gradeDeclarationFile", file);
-               // ou:
-               // formData.append(`files[${index}]`, file);
             });
          }
 
@@ -63,7 +62,7 @@ export default function AdmitionExameForm({ academicFalcultyId }: TProps) {
          }
          navigate(`/exames-de-acesso/pagamento?exameId=${res.data.exameId}`)
 
-         toast.success("Formulário preparado com sucesso!");
+         toast.success(FLASH_MESSAGE.CREATED_SUCCESSFULLY);
       } catch (error) {
          console.error("Form submission error", error);
          // toast.error("Ocorreu um erro ao submeter o formulario por favor tente de novo");

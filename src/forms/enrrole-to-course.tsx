@@ -17,13 +17,14 @@ import {
    SelectTrigger,
    SelectValue,
 } from '../components/ui/select'
-import SubmitButton from '../components/layout/submit-button'
+import SubmitButton from '../components/shared/submit-button'
 import { OfferedCourseSection } from '../types'
 import { enrollIntoCourseZodSchema } from '../lib/validation/enrolle-to-course'
 import { SubmitState } from '../types/enum'
 import z from 'zod'
 import { toast } from 'sonner'
 import { Button } from '../components/ui/button'
+import { FLASH_MESSAGE } from '../constants/flash-menssage'
 
 interface Props {
    sections: OfferedCourseSection[]
@@ -75,7 +76,7 @@ export function EnrollCourseForm({ sections }: Props) {
       try {
          if (values) {
             setSubmitState('success')
-            toast.success("Formulário enviado com sucesso!");
+            toast.success(FLASH_MESSAGE.CREATED_SUCCESSFULLY);
             setTimeout(() => setSubmitState('idle'), 1000)
          }
       } catch (error) {

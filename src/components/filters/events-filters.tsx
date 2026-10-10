@@ -1,14 +1,11 @@
 import React from 'react'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
-import { Button } from '../ui/button'
-import { ChevronDownIcon, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { Input } from '../ui/input'
 import { useQueryParams } from '../../lib/hooks/use-query-params'
-import { ComboboxBasic } from './drop-dwon'
+import { ComboboxBasic } from '../layout/drop-dwon'
 
 const EventsFilters = () => {
    const { search, setSearch } = useQueryParams()
-
 
    return (
       <div className='flex items-center justify-between gap-4 mb-10'>

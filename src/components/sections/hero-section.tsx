@@ -5,7 +5,7 @@ export function HeroSection() {
 
    const sectionRef = useRef<HTMLElement>(null)
    return (
-      <section ref={sectionRef} id='hero' className="flex relative flex-col items-center justify-center h-full text-center text-white px-8">
+      <section ref={sectionRef} id='hero' className="flex section relative flex-col items-center justify-center h-full text-center text-white px-8">
          <video
             autoPlay
             loop

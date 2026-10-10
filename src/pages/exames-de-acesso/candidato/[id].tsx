@@ -1,193 +1,292 @@
-import { useQuery } from '@tanstack/react-query';
 import React from 'react'
+import { Link, navigate } from 'gatsby';
+import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../lib/services/api';
-import { Link } from 'gatsby';
 import { SEO } from '../../../components/seo';
-import { TRegistrationStatus } from '../../../types/enum';
-import { Field, PagamentoRow, SectionCard } from '../../../components/candite-items';
-import { formatCurrency } from '../../../lib/helpers/date';
+import {
+   ArrowLeft,
+   CheckCircle2,
+   Clock3,
+   Download,
+   FileText,
+   MapPin,
+   XCircle,
+} from "lucide-react";
+import { formatCurrency, formatDate } from '../../../lib/helpers/date';
+import SingleExameSkeketon from '../../../components/skeleton/single-exame';
+import { Perforation, TicketBarcode, Card, PaymentRow, Field, StubField, PaymentStatus } from '../../../components/cards/exame-card-tems';
+import { revalidateTime } from '../../../config/query';
 
-const STATUS_LABEL: Record<TRegistrationStatus, string> = {
-   CONFIRMED: 'Confirmado',
-   WAITING_LIST: 'Lista de Espera',
-   CANCELLED: 'Cancelado',
-}
-
-const STATUS_STYLE: Record<TRegistrationStatus, { card: string; dot: string }> = {
-   CONFIRMED: { card: 'bg-emerald-50 border-emerald-200 text-emerald-700', dot: 'bg-emerald-500' },
-   WAITING_LIST: { card: 'bg-amber-50 border-amber-200 text-amber-700', dot: 'bg-amber-400' },
-   CANCELLED: { card: 'bg-red-50 border-red-200 text-red-600', dot: 'bg-red-400' },
-}
-
-function formatDate(date: Date | string, withTime = false) {
-   return new Date(date).toLocaleDateString('pt-PT', {
-      day: '2-digit', month: 'long', year: 'numeric',
-      ...(withTime && { hour: '2-digit', minute: '2-digit' }),
-   })
-}
+const STATUS_CONFIG = {
+   CONFIRMED: { label: "Confirmado", fg: "#1F6F5C", bg: "#E3EEE9", icon: CheckCircle2 },
+   WAITING_LIST: { label: "Pendente", fg: "#9C6B14", bg: "#F4EAD6", icon: Clock3 },
+   CANCELLED: { label: "Cancelado", fg: "#A3402F", bg: "#F3E1DC", icon: XCircle },
+};
+const ATTEMPT_LABEL = { 1: "1ª inscrição", 2: "2ª inscrição", 3: "3ª inscrição" };
+const ink = "#16233F";
+const paper = "#F3F4EF";
 
 
 export default function SigleRegisters(params: any) {
    const exameId = params.id
 
-   const { data: registo, isLoading } = useQuery({
-      queryKey: ['registo', exameId],
+   const { data: candidate, isLoading } = useQuery({
+      queryKey: ['candidate', exameId],
       queryFn: () => api.exames.byExameId(exameId),
-      staleTime: 1000 * 60 * 2, // 2 min — estado de pagamento muda mais
+      staleTime: revalidateTime.tenMinutes, // 2 min — estado de pagamento muda mais
    })
 
-   if (!registo) {
-      return 'Cabdidate not found'
-   }
    if (isLoading) {
-      return 'loading'
+      return <SingleExameSkeketon />
    }
 
+   if (!candidate) {
+      return navigate('/exames-de-acesso/nao-encontrado')
+   }
 
-   const statusStyle = STATUS_STYLE[registo.status]
-   const pagamentos = registo.ExamePayment ?? []
-
+   const statusCfg = STATUS_CONFIG[candidate.status] ?? STATUS_CONFIG.WAITING_LIST;
+   const StatusIcon = statusCfg.icon;
+   const pagamentos = candidate.ExamePayment ?? [];
    const totalPago = pagamentos
-      .filter(p => p.status === 'APROVE')
-      .reduce((s, p) => s + p.totalAmount, 0)
-
-   const currency = pagamentos[0]?.currency ?? 'AOA'
-
+      .filter((p) => p.status === "PAID")
+      .reduce((s, p) => s + p.totalAmount, 0);
+   const currency = pagamentos[0]?.currency ?? "AOA";
+   const local =
+      candidate.building && candidate.room
+         ? `${candidate.building} · ${candidate.room}`
+         : "A definir";
 
    return (
-      <main className="min-h-screen">
-         {/* Hero / Header */}
-         <div className="bg-[#0D0D0D] md:h-1/2 px-4 md:px-20 pt-8 md:pt-36 pb-16">
-            <Link
-               to="/exames-de-acesso"
-               className="text-xs tracking-widest text-white/40 uppercase hover:text-white/70
-                     transition-colors mb-10 inline-block"
-            >
-               ← Todos os registos
-            </Link>
+      <>
 
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-               <div>
-                  {/* Avatar + nome */}
-                  <div className="flex items-center gap-4 mb-4">
-                     <div className="w-14 h-14 rounded-full bg-white/10 flex items-center
-                              justify-center text-xl font-light text-white/60">
-                        {registo.firstName.charAt(0)}{registo.lastName.charAt(0)}
+         <div
+            style={{
+               background: paper,
+               minHeight: "100vh",
+               fontFamily: "'IBM Plex Sans', sans-serif",
+            }}
+         >
+            <style>{`
+              @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+              @keyframes ticketIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+              .ticket-in { animation: ticketIn 0.5s ease-out both; }
+              .ticket-in-2 { animation: ticketIn 0.5s ease-out 0.08s both; }
+              .ticket-in-3 { animation: ticketIn 0.5s ease-out 0.16s both; }
+              @media (prefers-reduced-motion: reduce) {
+                .ticket-in, .ticket-in-2, .ticket-in-3 { animation: none; }
+              }
+              a:focus-visible, button:focus-visible {
+                outline: 2px solid ${ink};
+                outline-offset: 2px;
+              }
+            `}</style>
+
+            <div className="max-w-3xl mx-auto px-4 md:px-0 py-8 md:py-20">
+               <Link
+                  to="/exames-de-acesso/listas"
+                  className="inline-flex items-center gap-2 mb-6 md:mb-8 hover:opacity-70 transition-opacity"
+                  style={{ fontSize: 12.5, letterSpacing: "0.06em", color: `${ink}80` }}
+               >
+                  <ArrowLeft size={14} />
+                  TODOS OS CANDIDATOS
+               </Link>
+
+               {/* ── Admission ticket ───────────────────────────────── */}
+               <div
+                  className="ticket-in rounded-3xl overflow-hidden"
+                  style={{ boxShadow: "0 1px 3px rgba(22,35,63,0.08), 0 12px 32px rgba(22,35,63,0.10)" }}
+               >
+                  <div style={{ background: ink }} className="px-6 md:px-10 pt-8 pb-2">
+                     <div className="flex items-start justify-between gap-4">
+                        <div>
+                           <p
+                              className="uppercase mb-3"
+                              style={{
+                                 fontFamily: "'IBM Plex Mono', monospace",
+                                 fontSize: 11,
+                                 letterSpacing: "0.2em",
+                                 color: `${paper}60`,
+                              }}
+                           >
+                              Cartão de admissão ao exame
+                           </p>
+                           <h1
+                              style={{
+                                 fontFamily: "'Fraunces', serif",
+                                 fontWeight: 500,
+                                 fontSize: "clamp(28px, 5vw, 42px)",
+                                 color: paper,
+                                 lineHeight: 1.05,
+                              }}
+                           >
+                              {candidate.firstName} {candidate.middleName} {candidate.lastName}
+                           </h1>
+                           <p style={{ fontSize: 13.5, color: `${paper}70`, marginTop: 8 }}>
+                              {candidate.email}
+                           </p>
+                        </div>
+
+                        <div className="flex flex-col items-end gap-2 shrink-0">
+                           <span
+                              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full"
+                              style={{ background: statusCfg.bg, color: statusCfg.fg }}
+                           >
+                              <StatusIcon size={13} />
+                              {statusCfg.label}
+                           </span>
+                           <span style={{ fontSize: 11.5, color: `${paper}55` }}>
+                              {`${candidate.attemptNumber}ª inscrição`}
+                           </span>
+                        </div>
                      </div>
-                     <div>
-                        <h1 className="text-3xl md:text-5xl font-light text-white leading-none">
-                           {registo.firstName} {registo.middleName} {registo.lastName}
-                        </h1>
-                        <p className="text-white/40 mt-1 text-sm">{registo.email}</p>
+
+                     <div className="flex items-end justify-between mt-6 pb-2">
+                        <p
+                           style={{
+                              fontFamily: "'IBM Plex Mono', monospace",
+                              fontSize: 13,
+                              letterSpacing: "0.08em",
+                              color: `${paper}80`,
+                           }}
+                        >
+                           {candidate.exameId}
+                        </p>
+                        <TicketBarcode value={candidate.exameId} />
+                     </div>
+                  </div>
+
+                  <div style={{ background: ink }}>
+                     <Perforation />
+                  </div>
+
+                  <div
+                     style={{ background: ink }}
+                     className="grid grid-cols-2 md:grid-cols-4 gap-x-6 px-6 md:px-10 pb-8 -mt-1 divide-y md:divide-y-0"
+                  >
+                     <div style={{ borderRight: `1px dashed ${paper}25` }}>
+                        <StubField label="Fase" value={candidate.fase?.name ?? "—"} />
+                     </div>
+                     <div className="md:pl-2" style={{ borderRight: `1px dashed ${paper}25` }}>
+                        <StubField label="Data" value={formatDate(new Date(candidate.exameDate))} />
+                     </div>
+                     <div className="md:pl-2" style={{ borderRight: `1px dashed ${paper}25` }}>
+                        <StubField label="Local" value={local} />
+                     </div>
+                     <div className="md:pl-2">
+                        <StubField label="Hora" value="11:00 – 12:00" />
                      </div>
                   </div>
                </div>
 
-               {/* Badge de status */}
-               <span className={`self-start md:self-auto inline-flex items-center gap-2
-                            text-sm font-medium px-4 py-2 rounded-full border ${statusStyle.card}`}>
-                  <span className={`w-2 h-2 rounded-full ${statusStyle.dot}`} />
-                  {STATUS_LABEL[registo.status]}
-               </span>
+               {/* ── Body ────────────────────────────────────────────── */}
+               <div className="mt-8 space-y-5">
+                  <Card title="Dados pessoais" className="ticket-in-2">
+                     <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                        <Field label="Nº de documento" value={candidate.biNumber} mono />
+                        <Field label="Telefone" value={candidate.phoneNumber} />
+                        <Field label="Email" value={candidate.email} />
+                     </div>
+                  </Card>
+
+                  {candidate.exameResults != null ? (
+                     <Card title="Resultado" className="ticket-in-2">
+                        <div className="flex items-center gap-10">
+                           <div>
+                              <p style={{ fontSize: 11, letterSpacing: "0.08em", color: '#16233F50' }} className="uppercase mb-1">
+                                 Nota
+                              </p>
+                              <p style={{ fontFamily: "'Fraunces', serif", fontSize: 38, fontWeight: 500, color: '#16233F50' }}>
+                                 {candidate.exameResults}
+                                 <span style={{ fontSize: 18, color: '#16233F50', marginLeft: 4 }}>/ 20</span>
+                              </p>
+                           </div>
+                           <span
+                              className="inline-flex items-center gap-2 text-sm font-medium px-3 py-1.5 rounded-full"
+                              style={{
+                                 background: candidate.passed ? "#E3EEE9" : "#F3E1DC",
+                                 color: candidate.passed ? "#1F6F5C" : "#A3402F",
+                              }}
+                           >
+                              {candidate.passed ? "Aprovado" : "Reprovado"}
+                           </span>
+                        </div>
+                     </Card>
+                  ) : (
+                     <Card title="Resultado" className="ticket-in-2">
+                        <div className="flex items-center gap-3 py-1">
+                           <Clock3 size={18} color={'#16233F50'} />
+                           <p style={{ fontSize: 14, color: '#16233F70' }}>
+                              A nota ainda não foi publicada. Volte a esta página depois da data do exame.
+                           </p>
+                        </div>
+                     </Card>
+                  )}
+
+                  <Card title="Pagamentos" className="ticket-in-3">
+                     {pagamentos.length === 0 ? (
+                        <p style={{ fontSize: 14, color: '#16233F50' }}>Sem registos de pagamento.</p>
+                     ) : (
+                        <div className="space-y-3">
+                           {pagamentos.map((p) => (
+                              <>
+                                 {p.status === 'PAID'
+                                    ? <PaymentRow key={p.id} pagamento={p} exameId={candidate.exameId} />
+                                    : <PaymentStatus exameId={candidate.exameId} pagamento={p} key={p.id} />}
+                              </>
+                           ))}
+                           <div
+                              className="flex justify-between items-center pt-4 mt-1"
+                              style={{ borderTop: '1px solid #E4E3DA' }}
+                           >
+                              <p style={{ fontSize: 13.5, color: '#16233F5060' }}>Total pago</p>
+                              <p style={{ fontSize: 17, fontWeight: 600, color: '#16233F' }}>
+                                 {formatCurrency(totalPago, currency)}
+                              </p>
+                           </div>
+                        </div>
+                     )}
+                  </Card>
+
+                  {candidate.gradeDeclarationUrl && (
+                     <a
+                        href={candidate.gradeDeclarationUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between gap-4 rounded-2xl p-6 md:p-7 ticket-in-3 hover:opacity-90 transition-opacity"
+                        style={{ background: "#FFFFFF", border: `1px solid #E4E3DA` }}
+                     >
+                        <div className="flex items-center gap-3">
+                           <span
+                              className="inline-flex items-center justify-center rounded-full"
+                              style={{ width: 38, height: 38, background: "#F4EAD6", color: "#9C6B14" }}
+                           >
+                              <FileText size={17} />
+                           </span>
+                           <div>
+                              <p style={{ fontSize: 14.5, fontWeight: 500, color: '#16233F' }}>
+                                 Declaração de nota
+                              </p>
+                              <p style={{ fontSize: 12, color: '#16233F55', marginTop: 2 }}>
+                                 Documento em PDF
+                              </p>
+                           </div>
+                        </div>
+                        <Download size={17} color={'#16233F70'} />
+                     </a>
+                  )}
+               </div>
+
+               <p
+                  className="flex items-center gap-2 mt-8"
+                  style={{ fontSize: 11.5, color: '#16233F45' }}
+               >
+                  <MapPin size={13} />
+                  Apresente este cartão, impresso ou no telemóvel, no dia do exame.
+               </p>
             </div>
          </div>
 
-         <div className="max-w-5xl mx-auto px-6 md:px-20 py-16 space-y-8">
-
-            {/* Dados do exame */}
-            <SectionCard title="Detalhes do Exame">
-               <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                  <Field label="Fase" value={registo.fase?.name ?? '—'} />
-                  <Field label="Data do Exame" value={formatDate(registo.exameDate)} />
-                  <Field label="Seu ID" value={registo.exameId} mono />
-                  {registo.building && <Field label="Edifício" value={registo.building} />}
-                  {registo.room && <Field label="Sala" value={registo.room} />}
-                  <Field label="Horario" value='Manha - 11:00 - 12:00' mono />
-               </div>
-            </SectionCard>
-
-            {/* Dados pessoais */}
-            <SectionCard title="Dados Pessoais">
-               <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                  <Field label="Nº de Documento" value={registo.document} mono />
-                  <Field label="Telefone" value={registo.phoneNumber} />
-                  <Field label="Email" value={registo.email} />
-               </div>
-            </SectionCard>
-
-            {/* Resultado — só mostra se passou */}
-            {registo.exameResults > 0 && (
-               <SectionCard title="Resultado">
-                  <div className="flex items-center gap-8">
-                     <div>
-                        <p className="text-xs tracking-widest text-[#0D0D0D]/40 uppercase mb-1">
-                           Nota
-                        </p>
-                        <p className="text-4xl font-light text-[#0D0D0D]">
-                           {registo.exameResults}
-                           <span className="text-xl text-[#0D0D0D]/30 ml-1">/ 20</span>
-                        </p>
-                     </div>
-                     <div>
-                        <p className="text-xs tracking-widest text-[#0D0D0D]/40 uppercase mb-1">
-                           Situação
-                        </p>
-                        <span className={`inline-flex items-center gap-2 text-sm font-medium
-                                  px-3 py-1.5 rounded-full border
-                                  ${registo.passed
-                              ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                              : 'bg-red-50 border-red-200 text-red-600'
-                           }`}>
-                           <span className={`w-1.5 h-1.5 rounded-full
-                                    ${registo.passed ? 'bg-emerald-500' : 'bg-red-400'}`} />
-                           {registo.passed ? 'Aprovado' : 'Reprovado'}
-                        </span>
-                     </div>
-                  </div>
-               </SectionCard>
-            )}
-
-            {/* Pagamentos */}
-            <SectionCard title="Pagamentos">
-               {pagamentos.length === 0 ? (
-                  <p className="text-sm text-[#0D0D0D]/40">Sem registos de pagamento.</p>
-               ) : (
-                  <div className="space-y-4">
-                     {pagamentos.map(p => (
-                        <PagamentoRow
-                           key={p.id}
-                           pagamento={p}
-                           exameId={registo.exameId}
-                        />
-                     ))}
-
-                     {/* Total */}
-                     <div className="flex justify-between items-center pt-4 border-t border-[#0D0D0D]/8">
-                        <p className="text-sm text-[#0D0D0D]/50">Total pago</p>
-                        <p className="text-lg font-medium text-[#0D0D0D]">
-                           {formatCurrency(totalPago, currency)}
-                        </p>
-                     </div>
-                  </div>
-               )}
-            </SectionCard>
-
-            {/* Comprovativo — link se existir */}
-            {registo.paymentRecipt && (
-               <a
-                  href={registo.paymentRecipt}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between w-full bg-[#0D0D0D] text-white
-                       rounded-2xl px-8 py-5 hover:bg-[#0D0D0D]/80 transition-colors group"
-               >
-                  <span className="text-sm tracking-wide">Ver comprovativo de pagamento</span>
-                  <span className="text-white/40 group-hover:text-white transition-colors">↗</span>
-               </a>
-            )}
-         </div>
-         <SEO title={`${registo.firstName} ${registo.lastName} — Registo de Exame`} />
-      </main>
-
+         <SEO title={`${candidate.firstName} ${candidate.lastName}`} />
+      </>
    )
 }

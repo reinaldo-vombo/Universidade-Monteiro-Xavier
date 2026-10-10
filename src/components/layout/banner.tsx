@@ -28,6 +28,7 @@ const Banner = ({ links, title, description, thumbnail, subTitle }: TProps) => {
             {links ? links.map((item) => (
                <Link
                   to={item.url}
+                  key={item.url}
                   className="text-xs tracking-widest text-white/40 uppercase hover:text-white/70
                                      transition-colors mb-10 inline-block"
                >

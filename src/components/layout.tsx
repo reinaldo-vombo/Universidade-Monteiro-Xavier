@@ -10,7 +10,7 @@ export default function RootLayout({ children }: TProps) {
    return (
       <>
          <Navbar />
-         <main className='bg-[#F7F5F0] relative'>
+         <main className='bg-[#141F33] relative'>
             {children}
          </main>
          <ToolbarDynamic />

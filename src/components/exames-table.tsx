@@ -1,9 +1,9 @@
 // components/RegistosTable.tsx
 import React from 'react'
 import { Link } from 'gatsby'
-import { TRegistrationStatus } from '../../types/enum'
-import { TAdmitionExame } from '../../types'
-import { Pagination } from './pagination'
+import { TRegistrationStatus } from '../types/enum'
+import { TAdmitionExame } from '../types'
+import { Pagination } from './layout/pagination'
 
 const STATUS_LABEL: Record<TRegistrationStatus, string> = {
    CONFIRMED: 'Confirmado',
@@ -30,7 +30,7 @@ interface Props {
    setPage: (page: number) => void;
 }
 
-export function RegistosTable({ data, meta, page, setPage, }: Props) {
+export function ExamesTable({ data, meta, page, setPage, }: Props) {
 
    return (
       <div className="space-y-4">
@@ -41,7 +41,7 @@ export function RegistosTable({ data, meta, page, setPage, }: Props) {
                <table className="w-full text-sm">
                   <thead>
                      <tr className="border-b border-[#0D0D0D]/8">
-                        {['#', 'Candidato', 'Fase', 'Data do Exame', 'Local', 'Pagamento', 'Estado', ''].map(h => (
+                        {['#', 'Candidato', 'Fase', 'Data do Exame', 'Local', 'Estado', ''].map(h => (
                            <th key={h}
                               className="text-left px-5 py-4 text-xs tracking-widest uppercase
                                text-[#0D0D0D]/35 font-normal whitespace-nowrap first:pl-6 last:pr-6">
@@ -79,35 +79,19 @@ export function RegistosTable({ data, meta, page, setPage, }: Props) {
                                  </p>
                                  <p className="text-xs text-[#0D0D0D]/40 mt-0.5">{r.email}</p>
                               </td>
-
-                              {/* Fase */}
                               <td className="px-5 py-4 text-[#0D0D0D]/60 whitespace-nowrap">
                                  {r.fase?.name ?? '—'}
                               </td>
-
-                              {/* Data */}
                               <td className="px-5 py-4 text-[#0D0D0D]/60 whitespace-nowrap tabular-nums">
                                  {new Date(r.exameDate).toLocaleDateString('pt-PT', {
                                     day: '2-digit', month: 'short', year: 'numeric'
                                  })}
                               </td>
-
-                              {/* Local */}
                               <td className="px-5 py-4 text-[#0D0D0D]/60 text-xs whitespace-nowrap">
                                  {r.building ?? '—'}
                                  {r.room ? ` · ${r.room}` : ''}
                               </td>
 
-                              {/* Pagamento */}
-                              <td className="px-5 py-4">
-                                 <span className={`inline-flex items-center gap-1.5 text-xs font-medium`}>
-                                    <span className={`w-1.5 h-1.5 rounded-full
-                          ${isPaid ? 'bg-emerald-500' : 'bg-amber-400'}`} />
-                                    {isPaid ? 'Pago' : 'Pendente'}
-                                 </span>
-                              </td>
-
-                              {/* Status */}
                               <td className="px-5 py-4">
                                  <span className={`text-xs px-2.5 py-1 rounded-full border font-medium
                                         ${STATUS_STYLE[r.status]}`}>
