@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { graphql, HeadFC, Link, PageProps } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import { QueryData, Tab } from '../../types/ql';
-import { SEO } from '../../components/seo';
+import { SEO } from '../../components/seo/seo';
 
 export const query = graphql`
   query ExamesInfoQuery {

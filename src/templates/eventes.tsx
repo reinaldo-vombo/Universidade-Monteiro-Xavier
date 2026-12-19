@@ -3,7 +3,7 @@ import EventsFilters from '../components/filters/events-filters'
 import { EVENTS } from '../constants/data/events'
 import EventsCards from '../components/cards/events-cards'
 import { useQueryParams } from '../lib/hooks/use-query-params'
-import { SEO } from '../components/seo'
+import { SEO } from '../components/seo/seo'
 
 const Eventes = () => {
    const events = EVENTS

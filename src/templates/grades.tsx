@@ -3,7 +3,7 @@ import { Link } from 'gatsby'
 import { useQuery } from '@tanstack/react-query'
 import { TCourse } from '../types'
 import { api } from '../lib/services/api'
-import { SEO } from '../components/seo'
+import { SEO } from '../components/seo/seo'
 
 interface Props {
    pageContext: { curso: TCourse }

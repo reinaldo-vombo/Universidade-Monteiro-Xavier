@@ -1,51 +1,33 @@
 import * as React from "react"
 import { type HeadFC, type PageProps } from "gatsby"
-import { SEO } from "../components/seo"
-import { HeroSection } from "../components/sections/hero-section"
-import { AboutSection } from "../components/sections/about-section"
-import { useQueries } from "@tanstack/react-query"
-import { api } from "../lib/services/api"
-import AcademicFaculty from "../components/sections/academic-faculty"
-import Departments from "../components/sections/departments"
-import LifeInCampus from "../components/sections/life-in-campus"
-import Events from "../components/sections/events"
-import Memberes from "../components/sections/memberes"
+import { SEO } from "../components/seo/seo"
+import AboutSection from "@/feature/about"
+import { HeroSection } from "@/feature/home"
+import CircularTestimonials from "@/feature/testimonial"
+import MembersSection from "@/feature/members"
+import InstitutionSection from "@/feature/intitucion"
+import AcademicFacultySection from "@/feature/academic-faculty"
+import EventsSection from "@/feature/events"
+import NewsSection from "@/feature/news"
+import LifeInCampus from "@/feature/campus/life-in-campus"
+import DescobreMore from "@/feature/campus/descobre-more"
 
 const IndexPage: React.FC<PageProps> = () => {
-  const results = useQueries({
-    queries: [
-      {
-        queryKey: ['academic-faculty'],
-        queryFn: () => api.unidades.list(),
-        staleTime: 1000 * 60 * 10,
-      },
-      {
-        queryKey: ['academic-department'],
-        queryFn: () => api.departamentos.list(),
-        staleTime: 1000 * 60 * 10,
-      },
-    ],
-  });
-
-  // Desestruturar resultados
-  const [facultyQuery, departmentsQuery] = results;
-
-
-  const isLoading = results.some(q => q.isLoading);
-  const isError = results.some(q => q.isError);
-
-  if (isLoading) return <p>Carregando...</p>;
-  if (isError) return <p>Erro ao carregar dados</p>;
 
   return (
     <>
       <HeroSection />
       <AboutSection />
-      <Memberes />
-      <AcademicFaculty data={facultyQuery.data} />
-      <Departments data={departmentsQuery.data} />
+      <InstitutionSection />
+      <AcademicFacultySection />
+      <MembersSection />
+      <EventsSection />
       <LifeInCampus />
-      <Events />
+      <CircularTestimonials />
+      <NewsSection />
+      <DescobreMore />
+      {/* 
+      <CallToActionSection /> */}
 
     </>
 
@@ -54,4 +36,4 @@ const IndexPage: React.FC<PageProps> = () => {
 
 export default IndexPage;
 
-export const Head: HeadFC = () => <SEO />
+export const Head: HeadFC = () => <SEO title="" />

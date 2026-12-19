@@ -1,14 +1,13 @@
 
 import React from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { SEO } from '../../../components/seo'
+import { SEO } from '../../../components/seo/seo'
 import { TAdmitionExame } from '../../../types'
 import { api } from '../../../lib/services/api'
 import { ExamesTable } from '../../../components/exames-table'
 import ExameFilter from '../../../components/filters/exame'
 import { useExameFilters } from '../../../lib/hooks/use-exame-filters'
 import Banner from '../../../components/layout/banner'
-import { ExameTableSkeletont } from '../../../components/skeleton/exame-table'
 
 const links = [{
    lable: 'Exames de Acesso',
@@ -73,7 +72,7 @@ export default function RegistosExamePage() {
             {/* Lista */}
             <div className="py-10">
                {isPending ? (
-                  <ExameTableSkeletont />
+                  <DataTableSkeleton />
                ) : filtered?.length === 0 ? (
                   <EmptyState />
                ) : (
@@ -90,6 +89,7 @@ export default function RegistosExamePage() {
    )
 }
 import { TicketX } from 'lucide-react'
+import { DataTableSkeleton } from '../../../feedbacks/loading/table'
 
 function EmptyState() {
    return (

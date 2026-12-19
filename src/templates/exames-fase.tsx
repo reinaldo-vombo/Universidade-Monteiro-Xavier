@@ -1,6 +1,6 @@
 import { Link } from 'gatsby'
 import React, { useState } from 'react'
-import { SEO } from '../components/seo'
+import { SEO } from '../components/seo/seo'
 import { api } from '../lib/services/api'
 import { useQuery } from '@tanstack/react-query'
 import { TAdmitionExameFase } from '../types'

@@ -3,7 +3,7 @@ import React, { useMemo, useState } from "react"
 import { OfferedCourseSection } from '../types'
 import { parseAsString, useQueryState } from "nuqs"
 import Banner from "../components/layout/banner"
-import { SEO } from "../components/seo"
+import { SEO } from "../components/seo/seo"
 import { HeadFC } from "gatsby"
 
 

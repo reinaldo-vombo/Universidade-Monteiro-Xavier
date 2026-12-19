@@ -167,10 +167,10 @@ main .section {
   position: relative;
   overflow: hidden; /* ← OBRIGATÓRIO para o parallax não vazar */
 }
-.container {
+/* .container {
   max-width: 1440px;
   padding: 2rem;
-}
+} */
 
 .spacer {
   width: 100%;
@@ -344,8 +344,229 @@ main .section {
   }
 } */
 
+/* post-list: paste into globals.css after Tailwind.
+   Skip it if you already import morph.css. Settings are var(--vt-*, default):
+   override any of them anywhere, e.g. :root { --vt-move: 300ms; } */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.vt-move) {
+  animation-duration: var(--vt-move, 420ms);
+  animation-timing-function: var(--vt-ease, cubic-bezier(0.32, 0.72, 0, 1));
+}
+
+::view-transition-group(.vt-blur) {
+  animation: none;
+}
+::view-transition-old(.vt-blur),
+::view-transition-new(.vt-blur) {
+  width: auto;
+  height: auto;
+  left: 50%;
+  translate: -50% 0;
+}
+::view-transition-old(.vt-blur) {
+  animation: 250ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+    vt-blur-out;
+}
+::view-transition-new(.vt-blur) {
+  animation: 250ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+    vt-blur-in;
+}
+::view-transition-image-pair(.vt-blur),
+::view-transition-image-pair(.vt-expand) {
+  isolation: isolate;
+}
+::view-transition-old(.vt-blur),
+::view-transition-new(.vt-blur),
+::view-transition-old(.vt-expand),
+::view-transition-new(.vt-expand) {
+  mix-blend-mode: plus-lighter;
+}
+::view-transition-old(.vt-blur):only-child,
+::view-transition-new(.vt-blur):only-child,
+::view-transition-old(.vt-expand):only-child,
+::view-transition-new(.vt-expand):only-child {
+  mix-blend-mode: normal;
+}
+::view-transition-old(.vt-blur):only-child {
+  animation: 250ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+    vt-blur-leave;
+}
+
+::view-transition-old(.vt-text),
+::view-transition-new(.vt-text) {
+  height: 100%;
+  width: auto;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-image-pair(.vt-cover) {
+  overflow: clip;
+  border-radius: var(--radius);
+}
+::view-transition-old(.vt-cover),
+::view-transition-new(.vt-cover) {
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-group(.vt-expand) {
+  background: var(--vt-surface, var(--card));
+  border-radius: var(--vt-radius, calc(var(--radius) * 1.4));
+  box-shadow: 0 0 0 1px
+    var(--vt-ring, color-mix(in oklab, var(--foreground) 10%, transparent));
+}
+
+::view-transition-image-pair(.vt-expand) {
+  overflow: clip;
+  border-radius: var(--vt-radius, calc(var(--radius) * 1.4));
+}
+::view-transition-old(.vt-expand),
+::view-transition-new(.vt-expand) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+::view-transition-old(.vt-expand) {
+  animation: 250ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+    vt-blur-out;
+}
+::view-transition-new(.vt-expand) {
+  animation: 250ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+    vt-blur-in;
+}
+
+::view-transition-group(.vt-quick) {
+  animation-duration: var(--vt-enter, 210ms);
+}
+::view-transition-old(.vt-quick),
+::view-transition-new(.vt-quick) {
+  animation-duration: var(--vt-enter, 210ms);
+  animation-delay: 0s;
+}
+@supports (font: -apple-system-body) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    filter: none !important;
+  }
+}
+@supports not (view-transition-group: contain) {
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  ::view-transition-old(*) {
+    animation: 150ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+      vt-dissolve-out !important;
+  }
+  ::view-transition-new(*) {
+    animation: 150ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+      vt-dissolve-in !important;
+  }
+}
+@keyframes vt-dissolve-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-dissolve-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes vt-blur-leave {
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+@keyframes vt-blur-out {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+@keyframes vt-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
 @view-transition {
   navigation: auto;
+}
+/*
+ * Shared rules for every page transition style. React adds
+ * `tk-page tk-page-<style> tk-page-exit` to the old page's snapshot and
+ * `tk-page tk-page-<style> tk-page-enter` to the new one (plus `tk-page-back`
+ * for backward navigations).
+ */
+::view-transition-old(.tk-page),
+::view-transition-new(.tk-page) {
+  mix-blend-mode: normal;
+}
+
+/* Snapshots ignore ancestor overflow; keep each page inside its frame. */
+::view-transition-image-pair(.tk-page) {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.tk-page),
+  ::view-transition-new(.tk-page) {
+    animation: none !important;
+  }
+}
+
+/* Fade: the old page fades out as the new one fades in. */
+::view-transition-old(.tk-page-fade) {
+  animation: tk-page-fade-out var(--tk-page-duration, 300ms)
+    var(--tk-page-easing, ease-in-out) both;
+}
+
+::view-transition-new(.tk-page-fade) {
+  animation: tk-page-fade-in var(--tk-page-duration, 300ms)
+    var(--tk-page-easing, ease-in-out) both;
+}
+
+@keyframes tk-page-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tk-page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 900px) {
@@ -402,5 +623,70 @@ main .section {
   .arch__right .img-wrapper {
     border-radius: 10px;
     height: 280px;
+  }
+}
+.testimonial-container {
+  width: 100%;
+  max-width: 56rem;
+  padding: 2rem;
+}
+.testimonial-grid {
+  display: grid;
+  gap: 5rem;
+}
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 24rem;
+  perspective: 1000px;
+}
+.testimonial-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.testimonial-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.name {
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+.designation {
+  margin-bottom: 2rem;
+}
+.quote {
+  line-height: 1.75;
+}
+.arrow-buttons {
+  display: flex;
+  gap: 1.5rem;
+  padding-top: 3rem;
+}
+.arrow-button {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  border: none;
+}
+.word {
+  display: inline-block;
+}
+@media (min-width: 768px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .arrow-buttons {
+    padding-top: 0;
   }
 }

@@ -3,7 +3,7 @@ import { TBulkAcademicFaculty } from '../types';
 import { HeadFC, Link } from 'gatsby';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '../components/ui/button';
-import { SEO } from '../components/seo';
+import { SEO } from '../components/seo/seo';
 interface Props {
    pageContext: { bulkFacultys: TBulkAcademicFaculty[] }
 }

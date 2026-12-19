@@ -4,6 +4,7 @@ import { XIcon } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import React, { useEffect, useId, useState } from 'react';
 import { cn } from '../../lib/utils';
+import { GatsbyImage } from 'gatsby-plugin-image';
 
 export const transition = {
    type: 'spring',
@@ -13,12 +14,13 @@ export const transition = {
 } as const;
 
 interface IMediaModal {
-   imgSrc?: string;
+   imgSrc?: any;
    videoSrc?: string;
    className?: string;
+   alt: string
 }
 
-export function MediaModal({ imgSrc, videoSrc, className }: IMediaModal) {
+export function MediaModal({ imgSrc, videoSrc, className, alt = '' }: IMediaModal) {
    const [isMediaModalOpen, setIsMediaModalOpen] = useState(false);
    const uniqueId = useId();
 
@@ -56,9 +58,9 @@ export function MediaModal({ imgSrc, videoSrc, className }: IMediaModal) {
                >
                   {imgSrc && (
                      <motion.div layoutId={`dialog-img-${uniqueId}`} className='w-full h-full'>
-                        <img
-                           src={imgSrc}
-                           alt='A desk lamp designed by Edouard Wilfrid Buquet in 1925. It features a double-arm design and is made from nickel-plated brass, aluminium and varnished wood.'
+                        <GatsbyImage
+                           image={imgSrc}
+                           alt={alt}
                            className=' w-full object-cover h-full'
                         />
                      </motion.div>
@@ -108,7 +110,7 @@ export function MediaModal({ imgSrc, videoSrc, className }: IMediaModal) {
                                  className='w-full h-full'
                                  onClick={() => setIsMediaModalOpen(false)}
                               >
-                                 <img src={imgSrc} alt='' className='h-full w-full object-cover' />
+                                 <GatsbyImage image={imgSrc} alt={alt} className='h-full w-full object-cover' />
                               </motion.div>
                            )}
                            {videoSrc && (

@@ -1,7 +1,16 @@
 import { Link } from 'gatsby'
 import React from 'react'
-import { Button } from '../ui/button'
-import { ArrowLeft } from 'lucide-react'
+import { ChevronsRight } from 'lucide-react'
+import {
+   Breadcrumb,
+   BreadcrumbItem,
+   BreadcrumbLink,
+   BreadcrumbList,
+   BreadcrumbPage,
+   BreadcrumbSeparator,
+} from '../ui/breadcrumb'
+import { images } from '@/images'
+
 type TProps = {
    links?: {
       lable: string
@@ -13,39 +22,53 @@ type TProps = {
    thumbnail?: string
 }
 
-const Banner = ({ links, title, description, thumbnail, subTitle }: TProps) => {
+const PageHeader = ({ links, title, description, thumbnail = images.campus, subTitle }: TProps) => {
    return (
-      <div className="bg-[#0D0D0D] text-center md:text-left md:h-1/2 px-4 md:px-20 pt-8 md:pt-36 pb-16">
-         <div className='md:hidden flex mb-4'>
-            <Button variant={'link'} className='border border-white rounded-md p-2 mr-auto'>
-               <Link to=''>
-                  <ArrowLeft className='text-white ' />
-               </Link>
+      <header
+         className="relative isolate bg-[#0D0D0D] bg-cover bg-center px-4 pb-16 pt-28 text-white md:px-20 md:pt-44"
+         style={thumbnail ? { backgroundImage: `url(${thumbnail})` } : undefined}
+      >
+         {/* Véu escuro para manter o texto legível sobre a imagem */}
+         {thumbnail ? <div className="absolute inset-0 -z-10 bg-black/60" /> : null}
 
-            </Button>
-         </div>
-         <div className="flex items-center gap-4">
-            {links ? links.map((item) => (
-               <Link
-                  to={item.url}
-                  key={item.url}
-                  className="text-xs tracking-widest text-white/40 uppercase hover:text-white/70
-                                     transition-colors mb-10 inline-block"
-               >
-                  ← {item.lable}
-               </Link>
+         <Breadcrumb>
+            <BreadcrumbList className="gap-2 text-base text-white sm:gap-3">
+               {links?.map((item) => (
+                  <React.Fragment key={item.url}>
+                     <BreadcrumbItem>
+                        <BreadcrumbLink asChild className="text-white transition-colors hover:text-white/70">
+                           <Link to={item.url}>{item.lable}</Link>
+                        </BreadcrumbLink>
+                     </BreadcrumbItem>
+                     <BreadcrumbSeparator className="text-white [&>svg]:size-4">
+                        <ChevronsRight />
+                     </BreadcrumbSeparator>
+                  </React.Fragment>
+               ))}
+               <BreadcrumbItem>
+                  <BreadcrumbPage className="text-white">{title}</BreadcrumbPage>
+               </BreadcrumbItem>
+            </BreadcrumbList>
+         </Breadcrumb>
 
-            )) : null}
-         </div>
-         <p className="text-xs tracking-[0.3em] text-white/40 uppercase mb-4">{subTitle}</p>
-         <h1 className="text-3xl md:text-7xl font-light text-white leading-none tracking-tight">
+         {subTitle ? <p className="mt-8 text-base text-white/60">{subTitle}</p> : null}
+
+         <h1 className={`${subTitle ? 'mt-2' : 'mt-8'} font-serif text-4xl leading-tight md:text-6xl`}>
             {title}
          </h1>
-         <p className="text-white/40 mt-4 text-base font-light">
-            {description}
-         </p>
-      </div>
+
+         {/* Divisor: linha fina completa + trecho curto em destaque */}
+         <div className="relative mt-6 h-px max-w-lg bg-white/20">
+            <span className="absolute left-0 top-0 h-px w-36 bg-white" />
+         </div>
+
+         {description ? (
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
+               {description}
+            </p>
+         ) : null}
+      </header>
    )
 }
 
-export default Banner;
+export default PageHeader

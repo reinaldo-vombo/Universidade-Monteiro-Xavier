@@ -5,7 +5,7 @@ import { TAdmitionExame, TExamePayment } from '../types'
 import { TRegistrationStatus } from '../types/enum'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/services/api'
-import { SEO } from '../components/seo'
+import { SEO } from '../components/seo/seo'
 import { formatCurrency, formatDateTime } from '../lib/helpers/date'
 import { revalidateTime } from '../config/query'
 

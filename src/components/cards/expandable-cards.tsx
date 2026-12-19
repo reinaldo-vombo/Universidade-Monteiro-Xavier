@@ -23,7 +23,6 @@ export default function ExpandableCards({
    className,
 }: ExpandableCardsProps) {
    const [expandedId, setExpandedId] = useState<string>(defaultExpanded);
-   const navigateWithTransition = useNavigateWithTransition();
 
    const cardVariants: Variants = {
       expanded: {

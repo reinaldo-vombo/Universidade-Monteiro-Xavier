@@ -4,7 +4,7 @@ import FormStepper from '../../components/sections/form-stepper'
 import { useQueries } from '@tanstack/react-query'
 import { api } from '../../lib/services/api'
 import { useUrlParams } from '../../lib/hooks/use-url-params'
-import { SEO } from '../../components/seo'
+import { SEO } from '../../components/seo/seo'
 
 const Cadastro = () => {
    const {

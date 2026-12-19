@@ -3,7 +3,7 @@ import { useUrlParams } from '../../../lib/hooks/use-url-params';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../lib/services/api';
 import PaymentSelect from '../../../components/layout/payment-select';
-import { SEO } from '../../../components/seo';
+import { SEO } from '../../../components/seo/seo';
 import Banner from '../../../components/layout/banner';
 import { useMediaQuery } from '../../../lib/hooks/use-media-query';
 import PaymentLayout from '../../../components/mobile/payment/payment-layout';

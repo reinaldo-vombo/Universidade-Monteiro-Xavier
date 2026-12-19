@@ -2,7 +2,7 @@ import React from 'react'
 import { Link, navigate } from 'gatsby';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../lib/services/api';
-import { SEO } from '../../../components/seo';
+import { SEO } from '../../../components/seo/seo';
 import {
    ArrowLeft,
    CheckCircle2,
@@ -13,9 +13,9 @@ import {
    XCircle,
 } from "lucide-react";
 import { formatCurrency, formatDate } from '../../../lib/helpers/date';
-import SingleExameSkeketon from '../../../components/skeleton/single-exame';
 import { Perforation, TicketBarcode, Card, PaymentRow, Field, StubField, PaymentStatus } from '../../../components/cards/exame-card-tems';
 import { revalidateTime } from '../../../config/query';
+import { SingleExameSkeketon } from '../../../feedbacks/loading/exame';
 
 const STATUS_CONFIG = {
    CONFIRMED: { label: "Confirmado", fg: "#1F6F5C", bg: "#E3EEE9", icon: CheckCircle2 },
