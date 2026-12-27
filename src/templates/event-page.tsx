@@ -3,6 +3,7 @@ import { CalendarIcon, LocationEditIcon } from 'lucide-react'
 import React from 'react'
 import { SEO } from '../components/seo/seo'
 import Stack from '../components/ui/stack-card'
+
 interface Evento {
   id: string
   title: string

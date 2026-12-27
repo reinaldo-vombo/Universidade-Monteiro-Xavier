@@ -106,7 +106,7 @@ export const SEO = ({ title, description, keyWords, pathname, article = false }:
          <meta name="twitter:creator" content={seo.twitterUsername} />
          <meta name="copyright" content="imetro" />
          <meta name="robots" content="index,follow" />
-         {/* <link rel="icon" href='/favicon.ico' /> */}
+         <link rel="icon" href='/favicon/favicon-96x96.png' />
          <script type="application/ld+json">
             {JSON.stringify(structuredData)}
          </script>

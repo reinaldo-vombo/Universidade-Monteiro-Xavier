@@ -18,6 +18,14 @@ const API = process.env.GATSBY_APP_API_BASE_URL;
 const FAIL_ON_API_ERROR = process.env.FAIL_ON_API_ERROR === 'true';
 const REQUEST_TIMEOUT_MS = 10_000;
 
+type Resultado = {
+  allMarkdownRemark: {
+    nodes: {
+      frontmatter: { slug: string; courses: { slug: string }[] | null };
+    }[];
+  };
+};
+
 const template = (name: string) => path.resolve(`./src/templates/${name}.tsx`);
 
 /** GET com timeout real (o AbortController agora é passado ao fetch). */
@@ -120,10 +128,48 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
         stats: [CampusStat]
         gallery: CampusGallery
         sports: CampusSports
+
+        hero: AboutHero
+        growth: AboutGrowth
+        collage: AboutCollage
+        numbers: AboutNumbers
+        features: [AboutFeature]
       }
 
       type MarkdownRemark implements Node {
         frontmatter: MarkdownRemarkFrontmatter
+      }
+
+       type AboutHero {
+        title: String
+        subtitle: String
+        credit: String
+        image: File @fileByRelativePath
+      }
+      type AboutGrowth {
+        title: String
+        paragraphs: [String]
+        image: File @fileByRelativePath
+      }
+      type AboutCollage {
+        credit: String
+        images: [File] @fileByRelativePath
+      }
+      type AboutNumbers {
+        title: String
+        items: [AboutStatItem]
+      }
+      type AboutStatItem {
+        icon: String
+        from: Int
+        value: Int
+        suffix: String
+        text: String
+      }
+      type AboutFeature {
+        title: String
+        text: String
+        image: File @fileByRelativePath
       }
 
       type CampusBanner {
@@ -158,6 +204,7 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       type CampusImage {
         alt: String
         image: File @fileByRelativePath
+        src: File @fileByRelativePath
       }
     `);
   };
@@ -165,27 +212,66 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
 export const createPages: GatsbyNode['createPages'] = async ({
   actions,
   reporter,
+  graphql,
 }) => {
   const { createPage } = actions;
-  // const data = await getData(reporter);
+  const data = await getData(reporter);
 
-  createPage({
-    path: '/vida-no-campus',
-    component: template('life-in-campus'),
-    context: {},
+  const results = await graphql<Resultado>(`
+    {
+      allMarkdownRemark(
+        filter: {
+          fileAbsolutePath: { regex: "/constants/data/departamentos/" }
+        }
+      ) {
+        nodes {
+          frontmatter {
+            slug
+            courses {
+              slug
+            }
+          }
+        }
+      }
+    }
+  `);
+
+  for (const page of STATIC_PAGES) {
+    createPage({
+      path: page.path,
+      component: template(page.template),
+      context: {
+        ...(page.buildContext?.(data) ?? {}),
+        meta: meta(page.fallback),
+        location: page.path,
+      },
+    });
+  }
+  if (results.errors || !results.data) {
+    reporter.panicOnBuild('Erro ao carregar os cursos', results.errors);
+    return;
+  }
+
+  const usados = new Set<string>();
+
+  results.data.allMarkdownRemark.nodes.forEach(({ frontmatter }) => {
+    (frontmatter.courses ?? []).forEach((curso) => {
+      if (usados.has(curso.slug)) {
+        reporter.panicOnBuild(`Slug de curso repetido: ${curso.slug}`);
+        return;
+      }
+      usados.add(curso.slug);
+
+      actions.createPage({
+        path: `/ensino/curso/${curso.slug}/`,
+        component: template('couse'),
+        context: {
+          departamento: frontmatter.slug,
+          curso: curso.slug,
+        },
+      });
+    });
   });
-
-  // for (const page of STATIC_PAGES) {
-  //   createPage({
-  //     path: page.path,
-  //     component: template(page.template),
-  //     context: {
-  //       ...(page.buildContext?.(data) ?? {}),
-  //       meta: meta(page.fallback),
-  //     },
-  //   });
-  // }
-
   // 2) Colecções: uma página por item
   // for (const col of COLLECTIONS) {
   //   const items = col.items(data) ?? [];

@@ -107,9 +107,13 @@ export const api = {
       return result;
       // return fetchJSON(`/admission-exame/cadidates${query}`);
     },
-    byExameId: async (exameId: string): Promise<TAdmitionExame> => {
+    byExameId: async (
+      exameId: string,
+      signal?: AbortSignal,
+    ): Promise<TAdmitionExame> => {
       const res = await fetch(
         `${BASE_URL}/admission-exame/candidates/${exameId}`,
+        { signal },
       );
 
       if (!res.ok) {

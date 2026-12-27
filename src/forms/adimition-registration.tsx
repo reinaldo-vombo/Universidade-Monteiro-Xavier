@@ -12,12 +12,21 @@ import { clientEnv } from '../config/env'
 import { navigate } from 'gatsby'
 import { FLASH_MESSAGE } from '../constants/flash-menssage'
 import { FileDropzone } from '../components/shared/file-dropzone'
+import { TAcademicFaculty } from '@/types'
+import Selector from '@/components/shared/selector'
+import SubmitButton from '@/components/shared/submit-button'
 
 type TProps = {
    academicFalcultyId: string
+   falcultys?: TAcademicFaculty[]
 }
 
-export default function AdmitionExameForm({ academicFalcultyId }: TProps) {
+export default function AdmitionExameForm({ academicFalcultyId, falcultys }: TProps) {
+   const falcultyList = falcultys?.map((f) => ({
+      id: f.id,
+      value: f.id,
+      label: f.title
+   }))
 
    const form = useForm<z.infer<typeof createadmitionExameZodSchema>>({
       resolver: zodResolver(createadmitionExameZodSchema,),
@@ -60,7 +69,7 @@ export default function AdmitionExameForm({ academicFalcultyId }: TProps) {
             toast.error(res.message)
             return
          }
-         navigate(`/exames-de-acesso/pagamento?exameId=${res.data.exameId}`)
+         navigate(`/candidatura/resultado?exameId=${res.data.exameId}`)
 
          toast.success(FLASH_MESSAGE.CREATED_SUCCESSFULLY);
       } catch (error) {
@@ -76,35 +85,36 @@ export default function AdmitionExameForm({ academicFalcultyId }: TProps) {
             onSubmit={handleSubmit(onSubmit)}
             className="space-y-8 max-w-3xl mx-auto py-10"
          >
-            {/* BI NUMBER */}
-            <FormField
-               control={control}
-               name='biNumber'
-               render={({ field }) => (
-                  <FormItem className="w-full">
-                     <FormLabel>Número do bi</FormLabel>
-                     <FormControl>
-                        <Input {...field} className='bg-white' placeholder="Digite o BI" />
-                     </FormControl>
-                     <FormDescription> O seu nome sera preachido atomaticamento atravez do seu bi</FormDescription>
-                     <FormMessage />
-                  </FormItem>
-               )}
-            />
-            <FormField
-               control={control}
-               name='phoneNumber'
-               render={({ field }) => (
-                  <FormItem className="w-full">
-                     <FormLabel>Número de telefone</FormLabel>
-                     <FormControl>
-                        <Input {...field} className='bg-white' placeholder="(+244) 923456789" />
-                     </FormControl>
-                     <FormDescription></FormDescription>
-                     <FormMessage />
-                  </FormItem>
-               )}
-            />
+            <div className="flex items-center gap-4">
+               <FormField
+                  control={control}
+                  name='biNumber'
+                  render={({ field }) => (
+                     <FormItem className="w-full">
+                        <FormLabel>Número do bilhete de indentida</FormLabel>
+                        <FormControl>
+                           <Input {...field} className='bg-white' placeholder="Digite o BI" />
+                        </FormControl>
+                        <FormDescription>O seu nome sera preachido atomaticamento</FormDescription>
+                        <FormMessage />
+                     </FormItem>
+                  )}
+               />
+               <FormField
+                  control={control}
+                  name='phoneNumber'
+                  render={({ field }) => (
+                     <FormItem className="w-full">
+                        <FormLabel>Número de telefone</FormLabel>
+                        <FormControl>
+                           <Input {...field} className='bg-white' placeholder="(+244) 923456789" />
+                        </FormControl>
+                        <FormDescription>Seu número de telefone</FormDescription>
+                        <FormMessage />
+                     </FormItem>
+                  )}
+               />
+            </div>
             <FormField
                control={control}
                name='email'
@@ -119,6 +129,26 @@ export default function AdmitionExameForm({ academicFalcultyId }: TProps) {
                   </FormItem>
                )}
             />
+            {academicFalcultyId && (
+               <>
+                  {falcultyList && (
+                     <FormField
+                        control={control}
+                        name='academicFalcultyId'
+                        render={({ field }) => (
+                           <FormItem className="w-full">
+                              <FormLabel>Faculdade</FormLabel>
+                              <FormControl>
+                                 <Selector formField={field} options={falcultyList} className='w-full bg-white text-black' placeholder="Masculino/Feninino" />
+                              </FormControl>
+                              <FormDescription></FormDescription>
+                              <FormMessage />
+                           </FormItem>
+                        )}
+                     />
+                  )}
+               </>
+            )}
             <FormField
                control={control}
                name='gradeDeclarationFile'
@@ -140,8 +170,7 @@ export default function AdmitionExameForm({ academicFalcultyId }: TProps) {
                   </FormItem>
                )}
             />
-
-            <Button disabled={loading} type="submit">Cadastra-se</Button>
+            <SubmitButton submitState='idle' />
          </form>
       </Form>
    )

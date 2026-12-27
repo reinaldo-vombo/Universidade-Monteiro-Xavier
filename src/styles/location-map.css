@@ -1,0 +1,29 @@
+.mapa-campus .leaflet-tile-pane {
+  filter: grayscale(0.85) brightness(1.04);
+}
+
+.pino-campus {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffc62e;
+  border: 8px solid #10264a;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.rota-fluxo {
+  animation: fluxo 1s linear infinite;
+}
+
+@keyframes fluxo {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rota-fluxo {
+    animation: none;
+  }
+}

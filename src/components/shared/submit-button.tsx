@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 const STATE_CONFIG = {
    idle: {
-      label: 'Enviar comprovativo',
+      label: 'Processar',
       bg: 'bg-white',
       text: 'text-[#0D0D0D]',
       icon: null,

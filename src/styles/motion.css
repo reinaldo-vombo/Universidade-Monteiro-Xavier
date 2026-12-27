@@ -321,3 +321,117 @@
 html:has([data-slot='expandable-card-dialog'][open]) {
   overflow: hidden;
 }
+/* morph-dialog: paste into globals.css after Tailwind.
+   Skip it if you already import morph.css. Settings are var(--vt-*, default):
+   override any of them anywhere, e.g. :root { --vt-move: 300ms; } */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.vt-move) {
+  animation-duration: var(--vt-move, 420ms);
+  animation-timing-function: var(--vt-ease, cubic-bezier(0.32, 0.72, 0, 1));
+}
+::view-transition-image-pair(.vt-expand) {
+  isolation: isolate;
+}
+::view-transition-old(.vt-expand),
+::view-transition-new(.vt-expand) {
+  mix-blend-mode: plus-lighter;
+}
+::view-transition-old(.vt-expand):only-child,
+::view-transition-new(.vt-expand):only-child {
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(.vt-expand) {
+  background: var(--vt-surface, var(--card));
+  border-radius: var(--vt-radius, calc(var(--radius) * 1.4));
+  box-shadow: 0 0 0 1px
+    var(--vt-ring, color-mix(in oklab, var(--foreground) 10%, transparent));
+}
+
+::view-transition-image-pair(.vt-expand) {
+  overflow: clip;
+  border-radius: var(--vt-radius, calc(var(--radius) * 1.4));
+}
+::view-transition-old(.vt-expand),
+::view-transition-new(.vt-expand) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+::view-transition-old(.vt-expand) {
+  animation: 250ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+    vt-blur-out;
+}
+::view-transition-new(.vt-expand) {
+  animation: 250ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+    vt-blur-in;
+}
+
+::view-transition-group(.vt-quick) {
+  animation-duration: var(--vt-enter, 210ms);
+}
+::view-transition-old(.vt-quick),
+::view-transition-new(.vt-quick) {
+  animation-duration: var(--vt-enter, 210ms);
+  animation-delay: 0s;
+}
+@supports (font: -apple-system-body) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    filter: none !important;
+  }
+}
+@supports not (view-transition-group: contain) {
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  ::view-transition-old(*) {
+    animation: 150ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+      vt-dissolve-out !important;
+  }
+  ::view-transition-new(*) {
+    animation: 150ms var(--vt-ease-out, cubic-bezier(0.33, 1, 0.68, 1)) both
+      vt-dissolve-in !important;
+  }
+}
+@keyframes vt-dissolve-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-dissolve-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes vt-blur-out {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+@keyframes vt-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}

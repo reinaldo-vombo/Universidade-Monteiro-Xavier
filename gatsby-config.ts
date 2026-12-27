@@ -40,6 +40,7 @@ const config: GatsbyConfig = {
     'gatsby-plugin-postcss',
     'gatsby-plugin-offline',
     `gatsby-plugin-image`,
+    // `gatsby-plugin-webpack-bundle-analyser-v2`,
     `gatsby-plugin-sharp`,
     `gatsby-transformer-sharp`,
     {

@@ -18,3 +18,6 @@ export const contactZodSchema = z.object({
     })
     .min(1, 'Preencha a sua menssagem'),
 });
+export const newsLatterZodSchema = z.object({
+  number: z.string().min(1, 'Seu número de telefone'),
+});

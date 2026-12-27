@@ -9,13 +9,14 @@ import { ErrorBoundary } from '../../error/error-boundary';
 
 type TRootElement = {
    children: ReactNode;
+   location?: string;
 }
 
-const RootElement = ({ children }: TRootElement) => {
+const RootElement = ({ children, location }: TRootElement) => {
    return <QueryClientProvider client={queryClient}>
       <ErrorBoundary>
          <NuqsAdapter>
-            <RootLayout>
+            <RootLayout location={location}>
                {children}
             </RootLayout>
          </NuqsAdapter>

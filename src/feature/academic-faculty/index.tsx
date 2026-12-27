@@ -1,52 +1,11 @@
 import React from 'react'
-import { graphql, useStaticQuery } from 'gatsby'
-import { Department, DepartmentList } from './department-list'
+import { DepartmentList } from './department-list'
+import { useDepartamentos } from '@/lib/hooks/queries/use-departamentos'
 
-type QueryData = {
-   allMarkdownRemark: {
-      nodes: { html: string; frontmatter: Omit<Department, 'html'> }[]
-   }
-}
+
 
 const AcademicFacultySection = () => {
-   const data: QueryData = useStaticQuery(graphql`
-      query DepartmentsQuery {
-         allMarkdownRemark(
-            filter: { fileAbsolutePath: { regex: "/constants/data/departamentos/" } }
-            sort: { frontmatter: { order: ASC } }
-         ) {
-            nodes {
-               html
-               frontmatter {
-                  title
-                  acronym
-                  slug
-                  description
-                  image {
-                     childImageSharp {
-                        gatsbyImageData(layout: FULL_WIDTH, placeholder: BLURRED, formats: [AUTO, WEBP])
-                     }
-                  }
-                  courses {
-                     name
-                     degree
-                     image {
-                        childImageSharp {
-                           gatsbyImageData(width: 520, height: 360, placeholder: BLURRED, formats: [AUTO, WEBP])
-                        }
-                     }
-                  }
-               }
-            }
-         }
-      }
-   `)
-
-   const departments: Department[] = data.allMarkdownRemark.nodes.map(({ html, frontmatter }) => ({
-      ...frontmatter,
-      courses: frontmatter.courses ?? [],
-      html,
-   }))
+   const departments = useDepartamentos()
 
    return (
       <section

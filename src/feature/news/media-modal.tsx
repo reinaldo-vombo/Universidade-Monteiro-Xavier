@@ -42,7 +42,6 @@ export function MediaModal({ imgSrc, videoSrc, className, alt = '' }: IMediaModa
          document.removeEventListener('keydown', handleKeyDown);
       };
    }, [isMediaModalOpen]);
-   console.log(imgSrc);
 
    return (
       <>

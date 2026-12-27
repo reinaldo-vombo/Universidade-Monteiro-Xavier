@@ -148,6 +148,7 @@ const Img = ({
 }) => {
    const img = node ? getImage(node as any) : undefined
 
+
    if (!img) return <div aria-hidden="true" className="h-full w-full bg-[#ebe4d6]" />
    return (
       <GatsbyImage

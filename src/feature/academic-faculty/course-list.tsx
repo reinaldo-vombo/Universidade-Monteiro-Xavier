@@ -1,3 +1,4 @@
+import { Imagem } from '@/types/global'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from 'framer-motion'
 import { GatsbyImage, getImage, type ImageDataLike } from 'gatsby-plugin-image'
 import React, { useRef, useState } from 'react'
@@ -5,7 +6,7 @@ import React, { useRef, useState } from 'react'
 export type Course = {
    name: string
    degree: string
-   image?: ImageDataLike | null
+   image: any
 }
 
 const WIDTH = 260

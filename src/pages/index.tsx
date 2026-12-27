@@ -36,4 +36,4 @@ const IndexPage: React.FC<PageProps> = () => {
 
 export default IndexPage;
 
-export const Head: HeadFC = () => <SEO title="" />
+export const Head: HeadFC = () => <SEO title="O Instituto Superior Politécnico Metropolitano de Angola" />

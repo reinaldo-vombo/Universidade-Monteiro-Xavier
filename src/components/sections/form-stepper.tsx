@@ -3,7 +3,6 @@ import FormStep from '../layout/form-step';
 import StudentRegistration from '../../forms/student-registration';
 import { TDepartemant } from '../../types';
 import PaymentForm from '../../forms/payment';
-import FormPaymentUi from './form-payment-ui';
 
 type TProps = {
    candidate: any
@@ -33,7 +32,7 @@ const FormStepper = ({ candidate, department }: TProps) => {
          title: 'Pagamento',
          description: 'Termine o registro com pagamento',
          form: <PaymentForm paymentId='ddd' studentId='ddddd' />,
-         descriptionUi: <FormPaymentUi />
+         descriptionUi: <p></p>
       }
    ]
    return (

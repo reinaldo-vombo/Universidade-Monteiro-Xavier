@@ -2,6 +2,7 @@ import { Link } from 'gatsby'
 import React, { useState } from 'react'
 import cover from '@images/banner.png'
 import { images } from '@/images'
+import { CONTENT } from '@/constants/site-content'
 // npm i @fontsource-variable/bricolage-grotesque
 
 const COVER = cover
@@ -75,7 +76,7 @@ const LifeInCampus = () => {
                   className="text-[clamp(3.25rem,10.5vw,9.5rem)] font-semibold leading-[0.88] tracking-[-0.045em]"
                   style={{ fontVariationSettings: "'wdth' 80" }}
                >
-                  MX Vida
+                  {CONTENT.acronym}
                   <br />
                   no campus
                </h1>

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
 import { GatsbyImage, getImage, type ImageDataLike } from 'gatsby-plugin-image'
 import { CourseList, type Course } from './course-list'
+import { Imagem } from '@/types/global'
 
 export type Department = {
    slug: string
@@ -9,7 +10,7 @@ export type Department = {
    title: string
    description: string
    html: string
-   image?: ImageDataLike | null
+   image: any
    courses: Course[]
 }
 
